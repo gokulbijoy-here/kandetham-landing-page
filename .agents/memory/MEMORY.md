@@ -1,0 +1,1 @@
+- [Kandetham product scope](kandetham-scope.md) — standalone Kerala marketing site; keep mobile app/backend out of scope and unavailable downloads/email honest.

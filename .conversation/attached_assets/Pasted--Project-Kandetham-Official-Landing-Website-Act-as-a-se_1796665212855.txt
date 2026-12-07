@@ -1,0 +1,427 @@
+# Project: Kandetham — Official Landing Website
+
+Act as a senior frontend engineer and UI/UX designer. Build a complete, responsive, production-ready landing website for **Kandetham**, an AI-powered community Lost & Found platform focused on Kerala.
+
+## 1. First: inspect the environment
+
+Before coding:
+
+- Inspect the current workspace and identify whether a project already exists.
+- If a landing website project exists, improve it without destroying existing working functionality.
+- If this is a new workspace, initialize a Next.js application.
+- Check available assets, logos, app screenshots and APK files.
+- Do not overwrite unrelated projects or existing configurations.
+- Create a short implementation plan and then start coding without waiting for approval.
+
+This is a standalone marketing website. Do not rebuild the Kandetham mobile app or its backend.
+
+## 2. Technology stack
+
+Use:
+
+- Next.js with App Router
+- TypeScript
+- Tailwind CSS
+- Lucide React icons
+- CSS animations and transitions
+- Resend for sending contact form emails
+- Zod for server-side validation
+
+Use the existing package manager and project conventions if a project already exists.
+
+Avoid unnecessary dependencies and complicated architecture.
+
+## 3. Design direction — Bold Neo-Brutalism
+
+The website must have a distinctive Neo-Brutalist visual identity.
+
+Color palette:
+
+- Primary yellow: #FACC15
+- Deep black: #111111
+- Secondary black: #1A1A1A
+- Warm white: #F5F0E6
+- Pure white: #FFFFFF
+
+Design characteristics:
+
+- Thick black borders (2px–3px).
+- Hard shadows with no blur.
+- Large bold typography.
+- Oversized headlines.
+- Strong yellow and black contrast.
+- Geometric decorative elements.
+- Slightly rotated stickers and badges.
+- Bold buttons with offset shadows.
+- Asymmetric layouts.
+- Playful hover interactions.
+- Clean spacing and visual hierarchy.
+
+Typography:
+- Use Space Grotesk for general typography.
+- Use a bold display font such as Archivo Black or a suitable available alternative for major headings.
+
+The design should look like a modern AI startup product website, not a generic template or college project.
+
+Avoid:
+- Excessive gradients.
+- Glassmorphism.
+- Excessive rounded cards.
+- Generic stock illustrations.
+- Overly complicated animations.
+- Unnecessary dashboards.
+
+## 4. Website structure
+
+Build a single-page website with smooth scrolling.
+
+### SECTION A — Navigation
+
+Create a sticky navigation bar.
+
+Left:
+- Kandetham logo/wordmark.
+- Bold typography.
+
+Right:
+- Home
+- About
+- How It Works
+- Download
+- Contact
+
+Include a prominent yellow/black Download App button.
+
+On mobile, implement a working hamburger menu.
+
+### SECTION B — Hero
+
+This is the most important section.
+
+Background: Electric yellow (#FACC15).
+
+Headline:
+
+"LOST SOMETHING?
+LET'S FIND IT."
+
+Supporting text:
+
+"Kandetham brings communities together to reconnect lost belongings with the people who are looking for them."
+
+Short description:
+
+"An AI-powered Lost & Found platform built to make reporting, discovering and recovering lost belongings easier."
+
+Buttons:
+
+1. DOWNLOAD THE APP
+2. HOW IT WORKS
+
+Create an attractive mobile app showcase on the right side.
+
+Use:
+- A realistic smartphone mockup.
+- Kandetham app interface or genuine screenshots if available.
+- Floating labels such as LOST ITEM, FOUND ITEM and AI MATCH.
+- Decorative geometric elements.
+
+Do not invent actual app screenshots. If no screenshots exist, create an attractive CSS-based conceptual smartphone mockup and clearly treat it as a design illustration.
+
+Add a small label:
+
+"BUILT FOR COMMUNITIES IN KERALA"
+
+### SECTION C — About Kandetham
+
+Background: Warm white.
+
+Section label: "01 / ABOUT US"
+
+Heading:
+
+"LOST ITEMS SHOULDN'T STAY LOST."
+
+Description:
+
+"Kandetham is a community-focused Lost & Found platform designed to help people report missing belongings and discover items reported by others.
+
+Using AI-assisted image and description matching, Kandetham aims to make the process of finding lost belongings smarter, simpler and more accessible."
+
+Highlight three principles:
+
+- Community Driven
+- AI Assisted Matching
+- Simple & Accessible
+
+Use three bold feature cards with black borders and hard shadows.
+
+### SECTION D — How It Works
+
+Background: Black.
+
+Text: White with yellow accents.
+
+Section label: "02 / THE PROCESS"
+
+Heading:
+
+"THREE STEPS. ONE HAPPY RETURN."
+
+Create three numbered steps:
+
+01 — REPORT
+
+"Lost something? Submit its details, description and image through Kandetham."
+
+02 — DISCOVER
+
+"Browse reported items and let AI-assisted matching help identify potentially relevant items."
+
+03 — RECONNECT
+
+"Connect with the person who reported the item and work towards getting it back."
+
+Use oversized yellow numbers, bold typography and strong borders.
+
+Include subtle scroll animations.
+
+### SECTION E — App Download
+
+Background: Yellow.
+
+Section label: "03 / GET THE APP"
+
+Heading:
+
+"YOUR NEXT FIND IS JUST A DOWNLOAD AWAY."
+
+Description:
+
+"Join the Kandetham community and help make lost and found connections easier."
+
+Primary CTA:
+
+"DOWNLOAD ANDROID APP"
+
+Requirements:
+
+- Provide a direct Android APK download.
+- Use a configurable download path.
+- Default expected path: /downloads/kandetham.apk
+- Put the APK inside the public/downloads directory when available.
+- If the APK is not available, show a clear configuration placeholder or disable the download button.
+- Never link to a fake or nonexistent APK.
+- Set the appropriate download filename.
+- Include an Android icon and APK label.
+
+Add a small note:
+
+"Android application • APK download"
+
+### SECTION F — Contact
+
+Background: Warm white.
+
+Section label: "04 / GET IN TOUCH"
+
+Heading:
+
+"LET'S TALK."
+
+Description:
+
+"Have a question, suggestion or partnership idea? We'd love to hear from you."
+
+Build a contact form with:
+
+- Full name
+- Email address
+- Subject
+- Message
+
+Submit button:
+
+"SEND MESSAGE →"
+
+Requirements:
+
+- Fully functional form.
+- Client-side and server-side validation.
+- Use Zod for validation.
+- Use Resend to send submitted messages to the configured team email.
+- Keep the Resend API key exclusively on the server.
+- Create a Next.js API route at /api/contact.
+- Never expose secrets in frontend code.
+- Show loading, success and error states.
+- Prevent empty or malformed submissions.
+- Add basic rate limiting and a honeypot field to reduce spam.
+- Ensure email content is escaped and safely handled.
+
+Environment variables:
+
+RESEND_API_KEY=
+CONTACT_TO_EMAIL=
+CONTACT_FROM_EMAIL=
+
+Do not invent the recipient email. Keep it configurable.
+
+### SECTION G — Footer
+
+Black background with yellow and white typography.
+
+Include:
+
+- KANDETHAM wordmark.
+- Short description.
+- Navigation links.
+- Contact email, when configured.
+- Copyright year dynamically generated.
+- "Made for communities."
+
+Add social links only if actual URLs are available. Do not invent accounts.
+
+## 5. Branding and content
+
+Use the product name consistently:
+
+KANDETHAM
+
+Brand positioning:
+
+"An AI-powered community Lost & Found platform."
+
+The platform focuses on helping communities reconnect lost belongings with their owners.
+
+The website should communicate trust, accessibility, simplicity and community participation.
+
+Avoid fabricated statistics, fake user testimonials, unsupported success rates or claims that every match is guaranteed.
+
+Use natural, simple English.
+
+## 6. Interactions and animations
+
+Implement:
+
+- Smooth scrolling.
+- Sticky navigation.
+- Mobile navigation menu.
+- Button hover animations.
+- Hard-shadow movement on hover.
+- Subtle scroll reveal animations.
+- Floating decorative elements.
+- Animated arrow icons.
+- Form submission feedback.
+
+Respect prefers-reduced-motion.
+
+Ensure animations never interfere with accessibility or mobile performance.
+
+## 7. Responsive design
+
+Support:
+
+- Mobile: 320px and above.
+- Tablet: 768px and above.
+- Desktop: 1024px and above.
+- Large desktop: 1440px and above.
+
+Requirements:
+
+- No horizontal overflow.
+- Proper typography scaling.
+- Mobile-friendly navigation.
+- Responsive hero layout.
+- Readable contact form.
+- Appropriate spacing.
+- Touch-friendly buttons.
+
+Mobile design is especially important.
+
+## 8. SEO and performance
+
+Implement:
+
+- Appropriate page title: Kandetham | AI-Powered Lost & Found
+- Meta description.
+- Open Graph metadata.
+- Favicon using the actual logo if available.
+- Semantic HTML.
+- Accessible form labels.
+- Alt text for images.
+- Sitemap and robots.txt.
+- Good Lighthouse performance.
+- Image optimization.
+- Proper loading states.
+
+## 9. Suggested project structure
+
+Organize components cleanly:
+
+src/
+  app/
+    page.tsx
+    layout.tsx
+    globals.css
+    api/
+      contact/
+        route.ts
+  components/
+    Navbar.tsx
+    Hero.tsx
+    About.tsx
+    HowItWorks.tsx
+    Download.tsx
+    Contact.tsx
+    Footer.tsx
+    PhoneMockup.tsx
+  lib/
+    validation.ts
+    email.ts
+    rate-limit.ts
+
+Adapt this structure to the existing project if necessary.
+
+## 10. Testing and completion
+
+After implementation:
+
+1. Install missing dependencies.
+2. Run the development server.
+3. Check all sections.
+4. Test mobile and desktop layouts.
+5. Test navigation links.
+6. Verify the APK download configuration.
+7. Test contact form validation.
+8. Test email integration using a safe test configuration.
+9. Run ESLint.
+10. Run TypeScript checks.
+11. Run production build.
+12. Fix all errors.
+
+Do not claim the contact form works until email delivery has been verified with configured Resend credentials.
+
+Do not claim APK download works until the APK file exists and the download has been tested.
+
+## 11. Final deliverables
+
+At completion, provide:
+
+- List of files created and modified.
+- Final folder structure.
+- Commands to run locally.
+- Environment variables required.
+- How to configure Resend.
+- Where to place the APK.
+- How to deploy to Vercel.
+- Any remaining configuration tasks.
+
+## FINAL DESIGN EXPECTATION
+
+The result should look like a premium, bold, modern Neo-Brutalist AI startup landing page.
+
+The first screen must immediately communicate what Kandetham is and encourage users to download the app.
+
+Prioritize visual quality, usability, responsiveness and functional implementation over unnecessary complexity.
+
+Build the complete website, not just a mockup or static prototype.
