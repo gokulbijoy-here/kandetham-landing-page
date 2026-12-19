@@ -3,7 +3,7 @@ import { PhoneMockup } from "./PhoneMockup";
 
 const ticker = ["REPORT", "DISCOVER", "RECONNECT", "KOCHI", "THRISSUR", "KOZHIKODE", "THIRUVANANTHAPURAM", "KANNUR", "KOLLAM"];
 
-export function Hero({ apkAvailable, apkPath }: { apkAvailable: boolean; apkPath: string }) {
+export function Hero({ apkAvailable, apkPath, apkIsStaging }: { apkAvailable: boolean; apkPath: string; apkIsStaging: boolean }) {
   return (
     <section id="home" className="relative overflow-hidden border-b-[3px] border-ink bg-sun">
       <div aria-hidden className="dot-grid absolute inset-0 opacity-[0.12]" />
@@ -35,7 +35,7 @@ export function Hero({ apkAvailable, apkPath }: { apkAvailable: boolean; apkPath
             </a>
           </div>
           <p id="hero-apk-note" className="mt-4 text-xs font-bold uppercase tracking-widest text-ink/70">
-            {apkAvailable ? `Android APK ready · ${apkPath.split("/").pop()}` : "Android APK — release coming soon"}
+            {apkAvailable ? (apkIsStaging ? "Android staging test APK · approved testers only" : `Android APK ready · ${apkPath.split("/").pop()}`) : "Android APK — release coming soon"}
           </p>
         </div>
         <div className="rise relative px-5 sm:px-12 [animation-delay:.15s]">

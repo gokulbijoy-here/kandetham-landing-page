@@ -1,4 +1,5 @@
 import { Download as DownloadIcon, Smartphone, Clock, ShieldCheck } from "lucide-react";
+import { STAGING_BACKEND_URL } from "@/lib/apk-download";
 
 function AndroidIcon({ className }: { className?: string }) {
   return (
@@ -8,7 +9,7 @@ function AndroidIcon({ className }: { className?: string }) {
   );
 }
 
-export function Download({ apkAvailable, apkPath }: { apkAvailable: boolean; apkPath: string }) {
+export function Download({ apkAvailable, apkPath, apkIsStaging }: { apkAvailable: boolean; apkPath: string; apkIsStaging: boolean }) {
   return (
     <section id="download" className="relative overflow-hidden border-b-[3px] border-ink bg-sun py-20 md:py-28">
       <div aria-hidden className="dot-grid absolute inset-0 opacity-[0.12]" />
@@ -38,11 +39,11 @@ export function Download({ apkAvailable, apkPath }: { apkAvailable: boolean; apk
             {apkAvailable ? (
               <a
                 href={apkPath}
-                download="kandetham.apk"
+                download={apkIsStaging ? undefined : "kandetham.apk"}
                 className="btn-brut mt-7 w-full bg-ink text-sun"
                 data-testid="button-download-apk"
               >
-                <DownloadIcon className="h-5 w-5" aria-hidden /> Download Android App
+                <DownloadIcon className="h-5 w-5" aria-hidden /> {apkIsStaging ? "Download Android Test APK" : "Download Android App"}
               </a>
             ) : (
               <>
@@ -60,6 +61,16 @@ export function Download({ apkAvailable, apkPath }: { apkAvailable: boolean; apk
                   The APK is not published yet. This button switches on as soon as the release file is added.
                 </p>
               </>
+            )}
+
+            {apkAvailable && apkIsStaging && (
+              <div className="mt-4 border-2 border-ink bg-paper p-3 text-sm">
+                <p className="font-bold">Staging test build • 62.6 MB</p>
+                <p className="mt-1">For approved testers only. This debug-signed APK is not a production release. Only permitted test phone numbers can sign in.</p>
+                <p className="mt-2">In the app’s backend URL settings, enter:</p>
+                <code className="mt-1 block break-all text-xs">{STAGING_BACKEND_URL}</code>
+                <p className="mt-2">Use synthetic test reports and photos, not personal information.</p>
+              </div>
             )}
 
             <ul className="mt-6 space-y-2 text-sm font-medium">
