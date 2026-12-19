@@ -20,10 +20,10 @@ export default async function Page() {
       </a>
       <Navbar apkAvailable={config.apkAvailable} apkPath={config.apkPath} />
       <main id="main">
-        <Hero apkAvailable={config.apkAvailable} apkPath={config.apkPath} />
+        <Hero apkAvailable={config.apkAvailable} apkPath={config.apkPath} apkIsStaging={config.apkIsStaging} />
         <About />
         <HowItWorks />
-        <Download apkAvailable={config.apkAvailable} apkPath={config.apkPath} />
+        <Download apkAvailable={config.apkAvailable} apkPath={config.apkPath} apkIsStaging={config.apkIsStaging} />
         <Contact contactConfigured={config.contactConfigured} />
       </main>
       <Footer contactEmail={config.contactEmail} />
