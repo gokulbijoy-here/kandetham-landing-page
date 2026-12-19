@@ -1,0 +1,35 @@
+import { existsSync, statSync } from "node:fs";
+import path from "node:path";
+
+export const STAGING_APK_URL =
+  "https://github.com/gokulbijoy-here/kandetham-landing-page/releases/download/v2.0.0-staging.1/Kandetham_V2_Test.apk";
+export const STAGING_BACKEND_URL =
+  "https://kandetham-staging-756980589411.asia-south1.run.app";
+
+const DEFAULT_LOCAL_APK = "/downloads/kandetham.apk";
+
+export function resolveApkDownload(
+  requestedPath = process.env.APK_DOWNLOAD_PATH,
+  publicDir = path.resolve(process.cwd(), "public"),
+) {
+  const stagingRelease = {
+    apkAvailable: true,
+    apkPath: STAGING_APK_URL,
+    apkIsStaging: true,
+  };
+  const requested = requestedPath?.trim() || DEFAULT_LOCAL_APK;
+  if (requested === STAGING_APK_URL) return stagingRelease;
+
+  // Preserve local-file support without allowing arbitrary remote URLs or traversal.
+  const downloadsDir = path.resolve(publicDir, "downloads");
+  const resolved = path.resolve(publicDir, `.${requested}`);
+  const safe = /^\/downloads\/[\w/.-]+\.apk$/.test(requested)
+    && !requested.split("/").includes("..")
+    && resolved.startsWith(`${downloadsDir}${path.sep}`);
+  if (safe && existsSync(resolved) && statSync(resolved).isFile()) {
+    return { apkAvailable: true, apkPath: requested, apkIsStaging: false };
+  }
+  // An unchanged legacy default should not disable the already-published APK.
+  if (requested === DEFAULT_LOCAL_APK) return stagingRelease;
+  return { apkAvailable: false, apkPath: DEFAULT_LOCAL_APK, apkIsStaging: false };
+}
