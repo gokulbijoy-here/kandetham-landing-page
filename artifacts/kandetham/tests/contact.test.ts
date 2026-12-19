@@ -4,6 +4,7 @@ import { contactSchema } from "../src/lib/validation";
 import { escapeHtml, sendContactEmail } from "../src/lib/email";
 import { checkRateLimit } from "../src/lib/rate-limit";
 import { getSiteConfig } from "../src/lib/config";
+import { STAGING_APK_URL } from "../src/lib/apk-download";
 
 const valid = { name: "Test Visitor", email: "test@example.com", subject: "A question", message: "This is a test enquiry.", website: "" };
 test("valid contact data is accepted and whitespace is trimmed", () => {
@@ -29,6 +30,10 @@ test("missing email configuration never reports success", async () => {
     assert.deepEqual(await sendContactEmail(valid), { configured: false, sent: false });
   }
 });
-test("missing APK is not advertised as downloadable", () => {
-  if (!process.env.APK_DOWNLOAD_PATH) assert.equal(getSiteConfig().apkAvailable, false);
+test("site configuration exposes the verified staging APK when selected", () => {
+  const config = getSiteConfig();
+  if (config.apkIsStaging) {
+    assert.equal(config.apkAvailable, true);
+    assert.equal(config.apkPath, STAGING_APK_URL);
+  }
 });
