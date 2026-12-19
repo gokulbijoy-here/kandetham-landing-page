@@ -30,7 +30,7 @@ Use secure environment settings on the hosting provider. For local development, 
 | `RESEND_API_KEY` | Server-only Resend API key with sending permission |
 | `CONTACT_TO_EMAIL` | Real team inbox receiving contact messages |
 | `CONTACT_FROM_EMAIL` | Sender on a domain verified in Resend; supports `Kandetham <address>` format |
-| `APK_DOWNLOAD_PATH` | Optional public APK URL path; defaults to `/downloads/kandetham.apk` |
+| `APK_DOWNLOAD_PATH` | Optional local public APK path under `/downloads/`; defaults to the published staging release when the default local file is absent |
 | `SITE_URL` | Real published origin, including `https://`, for canonical URL, Open Graph image and sitemap |
 
 The page is prerendered during production builds. Rebuild after adding/replacing the APK or changing public-facing configuration, including the contact configuration status or `SITE_URL`.
@@ -49,17 +49,16 @@ The rate limiter is intentionally basic and process-local. For multi-instance or
 
 No credentials were supplied, so actual email delivery has **not** been verified. Valid submissions return HTTP 503 while unconfigured; no false success is shown.
 
-### Add the Android APK
+### Android APK download
 
-Place the real release at:
+The landing page links to the [Kandetham V2 staging pre-release](https://github.com/gokulbijoy-here/kandetham-landing-page/releases/tag/v2.0.0-staging.1) on GitHub. The verified Android binary is hosted as a release asset rather than committed to Git history:
 
-```text
-artifacts/kandetham/public/downloads/kandetham.apk
-```
+- [Kandetham_V2_Test.apk](https://github.com/gokulbijoy-here/kandetham-landing-page/releases/download/v2.0.0-staging.1/Kandetham_V2_Test.apk) (62.6 MiB)
+- SHA-256: `c841da4dfe60491d2134ee2dbabdde78786d02f1d97122f50c2752e5758b56ad`
+- Staging backend: `https://kandetham-staging-756980589411.asia-south1.run.app`
+- Debug-signed test build; only explicitly permitted staging phone numbers can sign in. This is not a production or Play Store release. Use synthetic test data only.
 
-Or place it elsewhere within `public/downloads/` and set `APK_DOWNLOAD_PATH` to that public URL. Paths outside that directory, traversal paths and nonexistent files cannot enable the download button. Rebuild/redeploy after adding it. The browser download filename is `kandetham.apk`.
-
-No APK was provided, so downloads are disabled and have **not** been tested with a real app file. Test the published URL and install the actual release on an Android device before announcing it. For a large APK, use durable asset hosting in a later release rather than committing large binaries to Git.
+To replace it with a local APK, place the file at `artifacts/kandetham/public/downloads/kandetham.apk`, or set `APK_DOWNLOAD_PATH` to an existing APK within `public/downloads/`. The legacy default path falls back to the verified staging release if absent. Other missing local paths and arbitrary external URLs do not enable the button. Rebuild/redeploy after changing configuration. Verify installation and authenticated end-to-end flows before announcing a production release.
 
 ### SEO
 
@@ -96,7 +95,7 @@ artifacts/kandetham/
 │   │   ├── logo.png                 # Original attached logo
 │   │   ├── kandetham-logo.png        # Original logo asset copy
 │   │   └── logo-mark.png            # Cropped navbar/footer logo
-│   └── downloads/.gitkeep           # Put the real APK here
+│   └── downloads/.gitkeep           # Optional local APK override
 ├── src/
 │   ├── app/
 │   │   ├── api/contact/route.ts
@@ -117,6 +116,7 @@ artifacts/kandetham/
 │   │   ├── PhoneMockup.tsx
 │   │   └── RevealObserver.tsx
 │   └── lib/
+│       ├── apk-download.ts          # Verified staging asset and optional local APK override
 │       ├── config.ts
 │       ├── email.ts
 │       ├── rate-limit.ts
@@ -134,4 +134,4 @@ The initial Vite app entry files/configuration were removed in favor of Next.js.
 - HTTP checks confirmed home/robots/sitemap return 200, malformed form input returns 400, invalid origins return 403, honeypot submissions return 400, and unconfigured delivery returns 503.
 - Desktop and 390px mobile browser checks passed for navigation, menu toggling, form validation, honest HTTP 503 feedback and disabled APK downloads. A 320px clipping issue was fixed with constrained grids and responsive type, then checked separately.
 - The repository-wide typecheck also checks the unrelated canvas template, which currently has a Vite plugin type mismatch. The Kandetham application check passes independently.
-- No Lighthouse score, real APK download or successful email delivery is claimed without measurement/configuration.
+- The staging APK has now been published to GitHub with a matching SHA-256 digest. The notes above describe the earlier website checks; live landing-page redeployment and Android end-to-end testing still need verification.
