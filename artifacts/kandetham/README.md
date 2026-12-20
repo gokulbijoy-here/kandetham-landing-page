@@ -51,10 +51,11 @@ No credentials were supplied, so actual email delivery has **not** been verified
 
 ### Android APK download
 
-The landing page links to the [Kandetham V2 staging pre-release](https://github.com/gokulbijoy-here/kandetham-landing-page/releases/tag/v2.0.0-staging.1) on GitHub. The verified Android binary is hosted as a release asset rather than committed to Git history:
+The landing page links to the [Kandetham V2 staging pre-release](https://github.com/gokulbijoy-here/kandetham-landing-page/releases/tag/v2.0.0-staging.2) on GitHub. The verified Android binary is hosted as a release asset rather than committed to Git history:
 
-- [Kandetham_V2_Test.apk](https://github.com/gokulbijoy-here/kandetham-landing-page/releases/download/v2.0.0-staging.1/Kandetham_V2_Test.apk) (62.6 MiB)
-- SHA-256: `c841da4dfe60491d2134ee2dbabdde78786d02f1d97122f50c2752e5758b56ad`
+- [Kandetham_V2_0.1.1.apk](https://github.com/gokulbijoy-here/kandetham-landing-page/releases/download/v2.0.0-staging.2/Kandetham_V2_0.1.1.apk) (66.1 MiB)
+- SHA-256: `5f48794f8c4a5e566a134f840c4321345a9d700f9b1823d2263fa583bccd1d4e`
+- Version 0.1.1 (version code 2): original logo, startup retry handling and automatically configured staging backend.
 - Staging backend: `https://kandetham-staging-756980589411.asia-south1.run.app`
 - Debug-signed test build; only explicitly permitted staging phone numbers can sign in. This is not a production or Play Store release. Use synthetic test data only.
 
