@@ -69,8 +69,12 @@ export function Download({ apkAvailable, apkPath, apkIsStaging }: { apkAvailable
                 <p className="mt-2">Install the APK, open Kandetham and choose Lost or Found. The app connects to staging automatically.</p>
                 <p className="mt-2">Use fictional details and sample photos. Keep personal information out of reports.</p>
                 <div className="mt-3 border-t-2 border-dashed border-ink pt-3">
-                  <p className="font-bold">Coming next · Guided reporting</p>
-                  <p className="mt-1">Answer one question at a time in Malayalam or English, then review and edit your report before submitting it. This feature is still in testing.</p>
+                  <p className="font-bold">Android 0.1.3 preview · 72.6 MB</p>
+                  <p className="mt-1">Try the new yellow app icon and splash screen. Guided reporting needs a server upgrade. Use 0.1.2 above to submit test reports.</p>
+                  <p className="mt-2">Going back to 0.1.2 may require uninstalling the preview and clearing its local data.</p>
+                  <a className="mt-3 inline-flex min-h-11 items-center gap-2 border-2 border-ink bg-white px-3 py-2 font-bold text-ink hover:underline" href="https://github.com/gokulbijoy-here/kandetham-landing-page/releases/download/v3.0.0-staging.4/Kandetham_V3_0.1.3.apk">
+                    <DownloadIcon className="h-4 w-4 shrink-0" aria-hidden /> Download 0.1.3 preview
+                  </a>
                 </div>
               </div>
             )}
