@@ -65,9 +65,13 @@ export function Download({ apkAvailable, apkPath, apkIsStaging }: { apkAvailable
             {apkAvailable && apkIsStaging && (
               <div className="mt-4 border-2 border-ink bg-paper p-3 text-sm">
                 <p className="font-bold">Staging test build 0.1.2 • 67.2 MB</p>
-                <p className="mt-1">For approved testers only. This debug-signed APK is not a production release. Only permitted test phone numbers can sign in.</p>
-                <p className="mt-2">The staging backend is configured automatically.</p>
-                <p className="mt-2">Use synthetic test reports and photos, not personal information.</p>
+                <p className="mt-1">This debug-signed build is for approved testers. Sign in with your approved test number.</p>
+                <p className="mt-2">Install the APK, open Kandetham and choose Lost or Found. The app connects to staging automatically.</p>
+                <p className="mt-2">Use fictional details and sample photos. Keep personal information out of reports.</p>
+                <div className="mt-3 border-t-2 border-dashed border-ink pt-3">
+                  <p className="font-bold">Coming next · Guided reporting</p>
+                  <p className="mt-1">Answer one question at a time in Malayalam or English, then review and edit your report before submitting it. This feature is still in testing.</p>
+                </div>
               </div>
             )}
 
