@@ -1,5 +1,4 @@
 import { Download as DownloadIcon, Smartphone, Clock, ShieldCheck } from "lucide-react";
-import { STAGING_BACKEND_URL } from "@/lib/apk-download";
 
 function AndroidIcon({ className }: { className?: string }) {
   return (
@@ -65,10 +64,9 @@ export function Download({ apkAvailable, apkPath, apkIsStaging }: { apkAvailable
 
             {apkAvailable && apkIsStaging && (
               <div className="mt-4 border-2 border-ink bg-paper p-3 text-sm">
-                <p className="font-bold">Staging test build • 62.6 MB</p>
+                <p className="font-bold">Staging test build 0.1.1 • 69.3 MB</p>
                 <p className="mt-1">For approved testers only. This debug-signed APK is not a production release. Only permitted test phone numbers can sign in.</p>
-                <p className="mt-2">In the app’s backend URL settings, enter:</p>
-                <code className="mt-1 block break-all text-xs">{STAGING_BACKEND_URL}</code>
+                <p className="mt-2">The staging backend is configured automatically.</p>
                 <p className="mt-2">Use synthetic test reports and photos, not personal information.</p>
               </div>
             )}
