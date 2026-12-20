@@ -64,7 +64,7 @@ export function Download({ apkAvailable, apkPath, apkIsStaging }: { apkAvailable
 
             {apkAvailable && apkIsStaging && (
               <div className="mt-4 border-2 border-ink bg-paper p-3 text-sm">
-                <p className="font-bold">Staging test build 0.1.1 • 69.3 MB</p>
+                <p className="font-bold">Staging test build 0.1.2 • 67.2 MB</p>
                 <p className="mt-1">For approved testers only. This debug-signed APK is not a production release. Only permitted test phone numbers can sign in.</p>
                 <p className="mt-2">The staging backend is configured automatically.</p>
                 <p className="mt-2">Use synthetic test reports and photos, not personal information.</p>
