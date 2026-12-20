@@ -8,7 +8,7 @@ import { resolveApkDownload, STAGING_APK_URL } from "../src/lib/apk-download.ts"
 test("empty or legacy default config exposes the verified staging APK", () => {
   const dir = mkdtempSync(path.join(os.tmpdir(), "kandetham-apk-"));
   try {
-    for (const requested of ["", "/downloads/kandetham.apk", STAGING_APK_URL, "https://github.com/gokulbijoy-here/kandetham-landing-page/releases/download/v2.0.0-staging.1/Kandetham_V2_Test.apk"]) {
+    for (const requested of ["", "/downloads/kandetham.apk", STAGING_APK_URL, "https://github.com/gokulbijoy-here/kandetham-landing-page/releases/download/v2.0.0-staging.2/Kandetham_V2_0.1.1.apk", "https://github.com/gokulbijoy-here/kandetham-landing-page/releases/download/v2.0.0-staging.1/Kandetham_V2_Test.apk"]) {
       assert.deepEqual(resolveApkDownload(requested, dir), {
         apkAvailable: true,
         apkPath: STAGING_APK_URL,
