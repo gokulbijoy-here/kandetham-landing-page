@@ -2,12 +2,15 @@ import { existsSync, statSync } from "node:fs";
 import path from "node:path";
 
 export const STAGING_APK_URL =
-  "https://github.com/gokulbijoy-here/kandetham-landing-page/releases/download/v2.0.0-staging.2/Kandetham_V2_0.1.1.apk";
+  "https://github.com/gokulbijoy-here/kandetham-landing-page/releases/download/v2.0.0-staging.3/Kandetham_V2_0.1.2.apk";
 export const STAGING_BACKEND_URL =
   "https://kandetham-staging-756980589411.asia-south1.run.app";
 
 const LEGACY_STAGING_APK_URL =
   "https://github.com/gokulbijoy-here/kandetham-landing-page/releases/download/v2.0.0-staging.1/Kandetham_V2_Test.apk";
+
+const PREVIOUS_STAGING_APK_URL =
+  "https://github.com/gokulbijoy-here/kandetham-landing-page/releases/download/v2.0.0-staging.2/Kandetham_V2_0.1.1.apk";
 
 const DEFAULT_LOCAL_APK = "/downloads/kandetham.apk";
 
@@ -21,7 +24,7 @@ export function resolveApkDownload(
     apkIsStaging: true,
   };
   const requested = requestedPath?.trim() || DEFAULT_LOCAL_APK;
-  if (requested === STAGING_APK_URL || requested === LEGACY_STAGING_APK_URL) return stagingRelease;
+  if (requested === STAGING_APK_URL || requested === LEGACY_STAGING_APK_URL || requested === PREVIOUS_STAGING_APK_URL) return stagingRelease;
 
   // Preserve local-file support without allowing arbitrary remote URLs or traversal.
   const downloadsDir = path.resolve(publicDir, "downloads");
